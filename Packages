@@ -19,3 +19,19 @@ Author: Karen/あけみ, Linus Yang <karen@akemi.ai>
 Depiction: https://cydia.akemi.ai/?page/ai.akemi.appsyncunified
 Name: AppSync Unified
 
+Package: com.spark.snowboardapplication
+Version: 1.0.3~Beta2
+Architecture: iphoneos-arm
+Maintainer: Spark
+Installed-Size: 1020
+Depends: com.spark.snowboard
+Filename: debs/Snowboard.deb
+Size: 610792
+MD5sum: a9d2ec3367165e6f09114689f5a8426c
+SHA1: 03bea19673e57320e26060ccfe8fb21526204d8c
+SHA256: 97eaaeaabbc9959868417325e4e4e181921fe93233b9b8cdfc039fc879453877
+Section: Utilities
+Description: An awesome application!
+Author: Spark
+Name: SnowBoard
+
