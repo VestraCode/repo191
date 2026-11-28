@@ -1,0 +1,32 @@
+name: Build Repo Index
+
+on:
+  push:
+    paths:
+      - 'debs/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dpkg
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev
+
+      - name: Generate Packages
+        run: |
+          dpkg-scanpackages debs /dev/null > Packages
+          gzip -kf Packages
+          bzip2 -kf Packages
+
+      - name: Commit index
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add Packages Packages.gz Packages.bz2
+          git commit -m "update index" || echo "no changes"
+          git push
